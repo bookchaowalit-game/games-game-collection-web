@@ -1,6 +1,9 @@
 # 01 — Business process (As-Is / To-Be)
 
-Status: **done**. ภาพจากโค้ด `origin/main` `1d9124c` (2026-10-24); live: https://game-collection.bookchaowalit.com
+Book Arcade เป็นเว็บรวมเกมเล็กๆ ที่เล่นในเบราว์เซอร์ทั้งหมด สำหรับผู้เยี่ยมชมที่มาจาก portfolio หรือ GitHub ของ owner (live: https://game-collection.bookchaowalit.com)
+ไม่มี account และไม่มี backend data; owner เพิ่มเกมทีละเกมผ่าน catalog `lib/games.ts`
+
+Last reviewed: 2026-11-27 · commit `6db10ae`
 
 ## As-Is (จากโค้ดวันนี้)
 
@@ -51,8 +54,18 @@ flowchart LR
 
 Sources: `PRODUCT.md` (Status, 60-second goal), `README.md` (Stage 3: select screen + high scores), `docs/UPGRADE-PLAN.md` (P1 high scores in `localStorage`, P2 Playwright smoke), `docs/measurement/KPI-PLAN.md` (events `game_run_started` / `game_run_finished`, KPI-O-01)
 
+## Gap
+
+| ID | As-Is → To-Be | Status | Owner | Evidence |
+|---|---|---|---|---|
+| G1 | domain ใน `SITE_URL` ไม่ตรง live host → ใช้ domain เดียว | done | claude | `lib/site.ts` (`SITE_URL` = `https://game-collection.bookchaowalit.com`) |
+| G2 | home แสดงรายการเกม → หน้า select screen แยก | todo | claude | `README.md` Stage 3; ยังไม่มี spec (ดู Open questions) |
+| G3 | ไม่เก็บคะแนน → local high score ใน `localStorage` | todo | claude | `docs/UPGRADE-PLAN.md` (P1) |
+| G4 | ไม่มี analytics → events `game_run_started` / `game_run_finished` | decide | owner | `docs/measurement/KPI-PLAN.md` (เลือก analytics tool ยังไม่ตัดสิน) |
+| G5 | accessibility ของเกม canvas/keyboard ยังไม่ครบ → focus, keyboard alternative, reduced-motion | todo | claude | `docs/UPGRADE-PLAN.md` (P1) |
+| G6 | ไม่มี UI-level smoke test → Playwright เปิดทุก route ตรวจ console error | todo | claude | `docs/UPGRADE-PLAN.md` (P2) |
+
 ## Open questions
 
 - เลือก analytics tool ตัวไหน (KPI-PLAN กำหนดตัดสินใจภายใน 2026-11-15) และ cookieless หรือ consent-gated
 - select screen เป็นหน้าแยก (`/games`?) หรือแทนที่ home — ไม่มี spec
-- `SITE_URL` (`lib/site.ts`) = `https://bookchaowalit.com` แต่ live host คือ `game-collection.bookchaowalit.com` (UPGRADE-PLAN P0) — To-Be ควรใช้ domain ไหน
