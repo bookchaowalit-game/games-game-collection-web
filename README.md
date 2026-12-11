@@ -90,8 +90,23 @@ Design tokens follow the shared Book Design System doc (solo-empire workspace: d
 ink/paper neutrals plus one domain accent (`Game`, magenta-purple). Since 2026-11-19 the page frame
 (home, game page heads, 404) uses the shared Reader shell in Geist; the `Press Start 2P` pixel face
 and the arcade tokens stay only inside the game panels. The home page has one filled CTA (Play Neon
-Harvest), plain links to the game list and the source, and one card per game with its generated title
-card (`/games/<slug>/opengraph-image`) as a lazy-loaded thumbnail.
+Harvest), plain links to the game list and the source, and one card per game with a real gameplay
+cover (`public/covers/<slug>.webp`, 640 x 400, see below); the first three covers load at once, the rest lazily.
+
+## Game covers
+
+Each home-page card shows a picture from its game: `public/covers/<slug>.webp`. Re-capture them after a
+change to a game:
+
+```bash
+npm run build && npx next start -p 3110 &
+PLAYWRIGHT_MODULE=/path/to/node_modules/playwright node scripts/capture-covers.mjs --base http://127.0.0.1:3110
+```
+
+The script needs ImageMagick 7 with WebP (`magick`). Each game's start steps are in `COVER_PLANS` in
+`scripts/capture-covers.mjs`; add a step there when a game needs input before it shows play. Look at every new
+cover before committing it (a black frame, a menu with no play, or an empty canvas is not a cover). The alt text
+is `coverAlt` in `lib/games.ts`; update it when the picture changes.
 
 ## Status
 
