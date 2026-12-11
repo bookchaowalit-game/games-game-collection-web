@@ -45,9 +45,22 @@ describe("home", () => {
       expect(html).toContain(`href="/games/${game.slug}">${game.title}</a>`);
       expect(html).toContain(`src="/covers/${game.slug}.webp" alt="${escape(game.coverAlt)}" width="640" height="400"`);
     }
-    // The first row loads at once; the other covers are lazy.
-    expect(html.match(/loading="eager"/g)).toHaveLength(3);
+    // The first row loads at once, plus the hero card (the first game's cover again); the other covers are lazy.
+    expect(html.match(/loading="eager"/g)).toHaveLength(4);
     expect(html.match(/loading="lazy"/g)).toHaveLength(GAMES.length - 3);
+  });
+
+  it("fills the right of the first screen with the first game's cover card, linked to that game", () => {
+    const hero = html.slice(html.indexOf('class="ga-hero"'), html.indexOf('id="games"'));
+    expect(hero).toContain('class="rs-entry ga-feature"');
+    expect(hero).toContain(`src="/covers/${GAMES[0].slug}.webp"`);
+    expect(hero).toContain(`<a class="rs-entry-link" href="/games/${GAMES[0].slug}">${GAMES[0].title}</a>`);
+    expect(hero).toContain("Start here · Game 1 of 12");
+  });
+
+  it("speaks to players in the roadmap, not about design tokens", () => {
+    expect(html).not.toMatch(/design tokens|this page\./i);
+    expect(html).toContain("Arcade home");
   });
 
   it("shows the roadmap with honest text statuses and no list of game names", () => {
