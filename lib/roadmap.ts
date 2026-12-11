@@ -48,8 +48,8 @@ export function liveSummary(count: number = GAME_COUNT): string {
 /** Honest build-in-public roadmap, derived from the game catalog. */
 export const STAGES: Stage[] = [
   {
-    label: "Visual identity & shell",
-    detail: "Design tokens, homepage, and honest status — this page.",
+    label: "Arcade home",
+    detail: "This page: every game in one place, with a picture of each one and what it is about.",
     status: "done",
   },
   {

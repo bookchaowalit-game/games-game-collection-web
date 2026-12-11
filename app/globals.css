@@ -3166,5 +3166,15 @@ body {
 .ga-title { margin: 0 0 16px; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
 .ga-lede { max-width: var(--rs-measure); margin: -4px 0 12px; color: var(--rs-muted); font-size: 17px; line-height: var(--rs-leading); }
 
+/* Home hero: the heading on the left, the first game's cover card on the right (wide screens only). */
+.ga-hero { display: grid; gap: 40px; align-items: center; }
+.ga-feature { display: none; padding: 20px; background: var(--rs-surface); border: 1px solid var(--rs-line); border-radius: 18px; }
+.ga-feature .ga-thumb { border-radius: 12px; }
+.ga-feature h2 { font-size: 24px; }
+@media (min-width: 960px) {
+  .ga-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); }
+  .ga-feature { display: grid; }
+}
+
 /* Footer: the contact link spells out the full email address, so let it wrap on narrow screens and at large text. */
 .rs-foot a[href^="mailto:"] { max-width: 100%; overflow-wrap: anywhere; }
