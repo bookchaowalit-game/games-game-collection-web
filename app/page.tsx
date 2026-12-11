@@ -6,6 +6,9 @@ import { STAGES, STATUS_LABEL, honestyCopy, liveSummary } from "@/lib/roadmap";
 
 const [first] = GAMES;
 
+// The first row of covers is in the first screen on tablet and desktop; the rest load as they near the viewport.
+const EAGER_COVERS = 3;
+
 export default function Home() {
   return (
     <ArcadeFrame>
@@ -22,11 +25,11 @@ export default function Home() {
       <section id="games" aria-labelledby="games-title">
         <h2 id="games-title" className="ga-title">All games</h2>
         <ul className="rs-list ga-cards" role="list" data-layout="cards">
-          {GAMES.map((game) => (
+          {GAMES.map((game, index) => (
             <li key={game.slug}>
               <article className="rs-entry">
-                {/* eslint-disable-next-line @next/next/no-img-element -- the generated title card is already a fixed-size PNG */}
-                <img className="ga-thumb" src={`${gamePath(game.slug)}/opengraph-image`} alt={`${game.title} title card`} width={1200} height={630} loading="lazy" decoding="async" />
+                {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size WebP covers captured from the game (scripts/capture-covers.mjs) */}
+                <img className="ga-thumb" src={`/covers/${game.slug}.webp`} alt={game.coverAlt} width={640} height={400} loading={index < EAGER_COVERS ? "eager" : "lazy"} decoding="async" />
                 <h3><Link className="rs-entry-link" href={gamePath(game.slug)}>{game.title}</Link></h3>
                 <p className="rs-entry-meta">{gameMeta(game.number)}</p>
                 <p className="rs-entry-summary">{game.summary}</p>

@@ -38,12 +38,16 @@ describe("home", () => {
     expect(html).not.toContain("▶");
   });
 
-  it("lists every game once as a card with a lazy title-card image and alt text", () => {
+  it("lists every game once as a card with a real gameplay cover, alt text and fixed size", () => {
+    const escape = (text: string) =>
+      text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
     for (const game of GAMES) {
       expect(html).toContain(`href="/games/${game.slug}">${game.title}</a>`);
-      expect(html).toContain(`src="/games/${game.slug}/opengraph-image" alt="${game.title} title card"`);
+      expect(html).toContain(`src="/covers/${game.slug}.webp" alt="${escape(game.coverAlt)}" width="640" height="400"`);
     }
-    expect(html.match(/loading="lazy"/g)).toHaveLength(GAMES.length);
+    // The first row loads at once; the other covers are lazy.
+    expect(html.match(/loading="eager"/g)).toHaveLength(3);
+    expect(html.match(/loading="lazy"/g)).toHaveLength(GAMES.length - 3);
   });
 
   it("shows the roadmap with honest text statuses and no list of game names", () => {

@@ -10,6 +10,8 @@ export type Game = {
   slug: string;
   title: string;
   summary: string;
+  /** Alt text for the card cover (public/covers/<slug>.webp), describing the gameplay shown. */
+  coverAlt: string;
 };
 
 export const GAMES: readonly Game[] = [
@@ -19,6 +21,8 @@ export const GAMES: readonly Game[] = [
     title: "Neon Harvest",
     summary:
       "An arcade action round about movement, collection, and finding a safe route under pressure.",
+    coverAlt:
+      "Gameplay: the courier moves across a dark neon arena, collecting glowing sparks and dodging red sentries.",
   },
   {
     number: 2,
@@ -26,6 +30,8 @@ export const GAMES: readonly Game[] = [
     title: "Signal Shift",
     summary:
       "A logic puzzle about rotating circuit tiles until the whole network comes online.",
+    coverAlt:
+      "Gameplay: a 4 by 4 grid of circuit tiles, with the connected network lit in green from the source tile.",
   },
   {
     number: 3,
@@ -33,6 +39,8 @@ export const GAMES: readonly Game[] = [
     title: "Gridline",
     summary:
       "A turn-based tactical route-planning game with pursuit AI and three beacons to capture.",
+    coverAlt:
+      "Gameplay: a 6 by 6 grid with the blue player, red sentries, walls and gold beacons to capture.",
   },
   {
     number: 4,
@@ -40,6 +48,8 @@ export const GAMES: readonly Game[] = [
     title: "Midnight Market",
     summary:
       "A five-day business simulation about stock, pricing, demand, cash flow, and reputation.",
+    coverAlt:
+      "Gameplay: the result of a market day, with 16 cups sold for $128 and cash rising to $182.",
   },
   {
     number: 5,
@@ -47,6 +57,8 @@ export const GAMES: readonly Game[] = [
     title: "Pulse Parade",
     summary:
       "A rhythm timing game about landing notes, building combos, and keeping a moving parade alive.",
+    coverAlt:
+      "Gameplay: four lanes with notes falling toward the hit line, and the score and combo above.",
   },
   {
     number: 6,
@@ -54,6 +66,8 @@ export const GAMES: readonly Game[] = [
     title: "Card Cascade",
     summary:
       "A roguelite deck-builder about spending energy, reading enemy intent, and choosing the right card reward.",
+    coverAlt:
+      "Gameplay: an enemy's intent, the player's energy and a hand of three cards to play.",
   },
   {
     number: 7,
@@ -61,6 +75,8 @@ export const GAMES: readonly Game[] = [
     title: "Last Light",
     summary:
       "A survival crafting game about scrap, batteries, shelter, and six nights of resource pressure.",
+    coverAlt:
+      "Gameplay: the result of a night at the shelter, with threat, health, warmth and shelter shown.",
   },
   {
     number: 8,
@@ -68,6 +84,8 @@ export const GAMES: readonly Game[] = [
     title: "Goal Line",
     summary:
       "A sports arcade penalty shootout about reading the keeper, choosing the shot, and scoring under pressure.",
+    coverAlt:
+      "Gameplay: a penalty result reading GOAL, with the chosen aim, height and the keeper's read.",
   },
   {
     number: 9,
@@ -75,6 +93,8 @@ export const GAMES: readonly Game[] = [
     title: "Echo Chamber",
     summary:
       "A horror deduction game about exploring six rooms, collecting impossible evidence, and naming the true source.",
+    coverAlt:
+      "Gameplay: a map of six rooms, the evidence log and the scans that cost sanity.",
   },
   {
     number: 10,
@@ -82,6 +102,8 @@ export const GAMES: readonly Game[] = [
     title: "Pocket Foundry",
     summary:
       "An automation puzzle about placing conveyors, connecting processing machines, and shipping a working production chain.",
+    coverAlt:
+      "Gameplay: a 4 by 4 grid of build tiles with a mine, a shipment bay and the blueprint choices.",
   },
   {
     number: 11,
@@ -89,6 +111,8 @@ export const GAMES: readonly Game[] = [
     title: "Lantern Route",
     summary:
       "An interactive narrative about carrying a lantern through five chapters and choosing what reaches the lighthouse.",
+    coverAlt:
+      "Gameplay: a chapter of the story with the choices of what the road remembers.",
   },
   {
     number: 12,
@@ -96,6 +120,8 @@ export const GAMES: readonly Game[] = [
     title: "Prism Drift",
     summary:
       "A gravity-shifting platformer about collecting three prisms, avoiding the seam, and finding the exit.",
+    coverAlt:
+      "Gameplay: a 9 by 7 grid where gravity shifts the player, with prisms, the exit and hazards.",
   },
 ];
 
