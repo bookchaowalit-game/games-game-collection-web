@@ -1,14 +1,38 @@
 # DESIGN
 
 Page frame (2026-11-19): the shared Reader shell (`app/reader-shell.css`, `components/reader-shell.tsx`,
-`READER.md`) for the top bar, heads, game cards, roadmap, footer and 404, in Geist. The tokens below
+`READER.md`) for the top bar, heads, game cards, roadmap, footer and 404, restyled by `app/arcade.css` (see Identity). The tokens below
 still style the game panels inside each game page.
 
 Floor: [ADR-0007 design floor 1.0.0](https://github.com/bookchaowalit/architecture-docs/blob/main/design-floor/FLOOR.md), checked by `design-floor.json` (14 routes, widths 320 / 375 / 390 / 768 / 1440) in the `design-floor` CI job.
 
+## Identity (2026-12-11): arcade cabinet
+
+Book Arcade is a dark arcade cabinet in every OS setting (one theme, `color-scheme: dark`): near-black glass, neon
+magenta for the main action, cyan for links and labels, pixel lettering for headings. The look lives in
+`app/arcade.css` (selectors use `html:root` so its values win over the Reader shell and the light/dark `:root`
+blocks in `globals.css`); it also sets the game panel tokens below, so the panels match the frame.
+
+- Fonts: Press Start 2P for the brand, page headings and section titles only (never body text); Chakra Petch
+  400/600/700 (Latin and Thai) for reading and controls; Geist Mono stays for numbers inside the game panels; the
+  self-hosted Noto Sans Thai stays as the Thai fallback.
+- Palette (text pairs checked with the WCAG formula):
+  - page `#0b0a12`, cards `#15131f`, text `#f2eefb` (17.3:1 page / 16.1:1 card), muted `#b3aac8` (8.9:1 / 8.3:1)
+  - cyan `#2de2e6` for links, labels and the focus ring: 12.3:1 page / 11.5:1 card
+  - magenta `#ff3ea5` for the eyebrow and the main button (button text `#12020b`, 6.2:1; magenta text 6.1:1 on the page)
+  - tags `#d9d2ec` on `#241f36` 10.9:1; field edges `#7d7499` 4.5:1 page / 4.2:1 card (3:1 needed)
+  - game panels: `--paper #110f1a`, `--paper-raised #1a1726`, `--ink-faint #958cad` (5.6:1 raised / 6.0:1 paper),
+    `--accent #ff5cb4` (6.2:1 on raised, 5.7:1 on `--accent-soft #3a1330`, `--accent-ink #1a0612` on it 6.9:1),
+    `--good #3eba8a`, `--warn #dcac4f`, `--danger #e2704e` (7.2 / 8.4 / 5.6:1 on raised)
+- Shapes: square arcade-key buttons with a hard cyan drop, cabinet-panel cards with a 2px edge that lights up cyan
+  on hover or focus, the roadmap steps on a magenta rail.
+- **Signature: the featured game as a lit CRT.** The hero card has a magenta bezel glow; its cover sits in
+  `.ga-screen` with scanlines and a vignette drawn in CSS, and a faint light band sweeps down it every 7 s only when
+  `prefers-reduced-motion` is not `reduce` (no animation otherwise; all overlays hidden in forced colors).
+
 ## Tokens
 
-The vendored `app/design-floor/tokens.css` (`css-vars` 1.0.0) is unchanged. This app's values live in `app/globals.css` and are mapped onto the floor names in `app/app-theme.css`. Dark mode: **yes**, from the OS setting (`prefers-color-scheme`) through the app's own variables; there is no `data-theme` switch.
+The vendored `app/design-floor/tokens.css` (`css-vars` 1.0.0) is unchanged. This app's values live in `app/globals.css` and are mapped onto the floor names in `app/app-theme.css`. Since 2026-12-11 `app/arcade.css` overrides these base values with the single dark arcade palette under Identity, in every OS setting; the table below is the base in `globals.css`, kept for the record. There is no `data-theme` switch.
 
 | Floor token | Light | Dark | App source |
 |---|---|---|---|
@@ -24,7 +48,7 @@ The vendored `app/design-floor/tokens.css` (`css-vars` 1.0.0) is unchanged. This
 
 App-only colours used for text (all at least 4.5:1 on the surfaces they sit on): `--ink-faint` `#63696c` light / `#8f9497` dark; `--warn` `#7d5a12` light / `#dcac4f` dark.
 
-Fonts: `--font-sans` is Geist (Latin) followed by Noto Sans Thai (Thai fallback, `next/font/google`, loaded on `<html>`). Geist Mono and Press Start 2P stay as they were.
+Fonts: `--font-sans` is Chakra Petch (Latin and Thai) followed by Noto Sans Thai (Thai fallback, `next/font/google`, loaded on `<html>`). Geist Mono stays for game-panel numbers; Press Start 2P now also sets the headings.
 
 Radii (kept at the app's Tailwind values): `--radius-sm` `0.25rem`, `--radius-md` `0.375rem`, `--radius-lg` `0.5rem`.
 
