@@ -30,7 +30,7 @@ jobs:
   # ADR-0007 design floor (public repo): builds the app, serves it with `next start` on the port in
   # design-floor.json, and runs the vendored checker (pinned by the reusable workflow's FLOOR_REF).
   design-floor:
-    uses: bookchaowalit/platform-ci-workflows/.github/workflows/design-floor.yml@df695c12bdc6822587877d5fe55d3af31d5f66db # v1.5.11
+    uses: bookchaowalit/platform-ci-workflows/.github/workflows/design-floor.yml@44f839d54c30b968234e0b030a9da414662d3dbe # v1.7.0
     with:
       node-version: "22"
       build-command: npm run build
