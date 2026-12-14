@@ -13,6 +13,7 @@ flowchart TD
   subgraph CI["Game Collection CI - ci.yml, concurrency ci-ref, cancel in progress"]
     WEB["job web: ci-node.yml"]
     SEC["job security: security.yml"]
+    WC["job web-checks: npm ci, npm run lint, npm test"]
   end
   subgraph WebSteps["web / node - Node 22"]
     W1["checkout + detect package manager"] --> W2["setup-node + npm ci"]
