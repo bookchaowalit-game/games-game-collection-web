@@ -11,7 +11,8 @@ const ROUTES = ["/", ...GAMES.map((game) => gamePath(game.slug))];
 for (const route of ROUTES) {
   test.describe(route, () => {
     test("has no serious or critical axe violations", async ({ page }) => {
-      await page.goto(route);
+      // A 404 page has an h1 too, so the status is checked first.
+      expect((await page.goto(route))?.status()).toBe(200);
       await expect(page.locator("h1").first()).toBeVisible();
 
       const { violations } = await new AxeBuilder({ page }).analyze();
@@ -29,7 +30,7 @@ for (const route of ROUTES) {
 
     test("has no CSS motion under prefers-reduced-motion", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto(route);
+      expect((await page.goto(route))?.status()).toBe(200);
       await expect(page.locator("h1").first()).toBeVisible();
 
       // Every element and its ::before/::after: no transition and no animation may be left on.
