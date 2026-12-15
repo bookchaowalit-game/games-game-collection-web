@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  CONNECTION_BITS,
   INITIAL_BOARD,
   TILE_SEGMENTS,
   alignOneTile,
@@ -22,9 +21,10 @@ type SignalTileProps = {
   onRotate: (index: number) => void;
 };
 
-function tileLabel(tile: Tile, index: number): string {
-  const name = tile.role === "source" ? "source" : tile.role === "goal" ? "core" : "circuit";
-  return `${name} tile ${index + 1}${tile.locked ? ", locked" : ", click to rotate"}`;
+function tileLabel(tile: Tile, index: number, connected: boolean): string {
+  const name = tile.role === "source" ? "Source" : tile.role === "goal" ? "Core" : "Circuit";
+  const power = connected ? "powered" : "unpowered";
+  return `${name} tile ${index + 1}, ${power}${tile.locked ? ", locked" : ", click to rotate"}`;
 }
 
 function SignalTile({ tile, index, connected, solved, onRotate }: SignalTileProps) {
@@ -32,7 +32,6 @@ function SignalTile({ tile, index, connected, solved, onRotate }: SignalTileProp
 
   return (
     <button
-      aria-label={tileLabel(tile, index)}
       className={`signal-tile signal-tile--${tile.role ?? "node"}${connected ? " signal-tile--connected" : ""}`}
       disabled={tile.locked || solved}
       onClick={() => onRotate(index)}
@@ -53,15 +52,8 @@ function SignalTile({ tile, index, connected, solved, onRotate }: SignalTileProp
       <span aria-hidden="true" className="signal-tile__number">
         {String(index + 1).padStart(2, "0")}
       </span>
-      <span className="sr-only">
-        {tile.role === "source"
-          ? "Source"
-          : tile.role === "goal"
-            ? "Core"
-            : (mask & CONNECTION_BITS.up) !== 0
-              ? "Powered tile"
-              : "Unpowered tile"}
-      </span>
+      {/* The accessible name: the number above is decoration, hidden from assistive tech. */}
+      <span className="sr-only">{tileLabel(tile, index, connected)}</span>
     </button>
   );
 }

@@ -84,7 +84,14 @@ npm run lint && npm run typecheck && npm test && npm run build
 CI (`.github/workflows/ci.yml`) runs the same four commands. Tests run in Vitest with a 92% line gate
 (the canvas game clients are excluded; their rules in `lib/<game>.ts` are covered). Adding a game means
 adding it to `lib/games.ts`; `tests/games.test.ts` fails until the route folder, social card, page slug
-and canonical path all exist. `/more-projects` redirects permanently (308) to https://bookchaowalit.com/.
+and canonical path all exist.
+
+Browser accessibility check (run by hand, not yet in CI): `npx playwright install chromium` once, then
+`npx playwright test e2e/a11y.spec.ts`. It builds and serves the app, then on the home page and every game
+route checks that axe reports no serious or critical violation and that no CSS transition or animation
+is left on under `prefers-reduced-motion: reduce`, as each page first loads.
+
+`/more-projects` redirects permanently (308) to https://bookchaowalit.com/.
 
 Design tokens follow the shared Book Design System doc (solo-empire workspace: docs/systems/book-design-system.md — not part of this repo) —
 ink/paper neutrals plus one domain accent (`Game`, magenta-purple). Since 2026-11-19 the page frame
