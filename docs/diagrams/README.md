@@ -42,7 +42,6 @@
 - SPEC-001 §4 "Deployment gap" ล้าสมัย: Vercel Git integration deploy `1d9124c` สำเร็จเมื่อ 2026-10-24 และ deploy-smoke ผ่าน
 - `main` ไม่มี branch protection; CI ไม่ gate deploy
 - ไม่อยู่ใน uptime worker targets; ไม่มี analytics (KPI ทั้งหมด planned)
-- RUNBOOK.md เป็น template ทั่วไป ไม่ตรงกับ repo (กล่าวถึง Docker / DB / git tag)
 
 ## Validate
 

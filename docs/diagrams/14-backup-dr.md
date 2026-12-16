@@ -25,14 +25,13 @@ flowchart LR
 
 หมายเหตุ: `deploy-smoke.yml` ตั้ง `EXPECTED_SHA` เป็น `github.event.deployment.sha || github.sha` — ถ้า dispatch เองหลัง rollback จะคาดหวัง head ของ main และ fail แม้ rollback สำเร็จ จึงต้องรัน script ตรงพร้อม SHA ของ deployment ที่ promote
 
-Sources: `RUNBOOK.md` (Rollback: "Redeploy previous container image / previous git tag" — generic stub), `.github/workflows/deploy-smoke.yml` (`workflow_dispatch`), `specs/001-shared-ci-sentry/spec.md` §3–4, `vercel ls` / `vercel env ls` (names only) 2026-11-03
+Sources: `RUNBOOK.md` (Rollback), `.github/workflows/deploy-smoke.yml` (`workflow_dispatch`), `specs/001-shared-ci-sentry/spec.md` §3–4, `vercel ls` / `vercel env ls` (names only) 2026-11-03
 
 ## RTO / RPO
 
-- RTO: **not defined** (RUNBOOK.md เป็น stub; "Not proof of production uptime")
+- RTO: **not defined** (RUNBOOK.md: "Not proof of production uptime")
 - RPO: **not defined** — ไม่มี data ที่สร้างขึ้นตอน runtime; source RPO = commit ล่าสุดที่ push
 
 ## Open questions
 
-- RUNBOOK.md ยังเป็น template ทั่วไป (กล่าวถึง Docker / DB ที่ repo นี้ไม่มี) — ควรเขียนใหม่ให้ตรง Vercel
-- ไม่มี Git tag / release ให้ rollback ตามที่ RUNBOOK เขียน (`git tag` ว่าง) — ใช้ Vercel deployment แทน?
+- ไม่มี (RUNBOOK.md เขียนใหม่ให้ตรง Vercel แล้ว; rollback ใช้ Vercel deployment)
