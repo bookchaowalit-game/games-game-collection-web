@@ -56,10 +56,10 @@ There is no uptime probe. Runtime errors reach Sentry only when the DSN is set.
 
 ## Rollback
 
-1. In Vercel, promote the previous Ready production deployment (dashboard: Deployments → Promote, or
-   `vercel rollback`). Deployments are immutable and there is no data to migrate back.
-2. Verify with the script and the commit of the promoted deployment:
-   `bash scripts/deploy-smoke.sh https://game-collection.bookchaowalit.com <promoted-sha>`. A manual run
+1. In Vercel, roll back to the previous Ready production deployment (dashboard: Deployments → Instant
+   Rollback, or `vercel rollback`). Deployments are immutable and there is no data to migrate back.
+2. Verify with the script and the commit of the restored deployment:
+   `bash scripts/deploy-smoke.sh https://game-collection.bookchaowalit.com <restored-sha>`. A manual run
    of the Deploy smoke workflow expects the head of `main`, so it fails after a correct rollback.
 3. Fix on a branch and merge with CI green. After a rollback Vercel stops pointing the production
    domain at new deployments, so the merge builds a deployment but does not go live by itself:
