@@ -44,7 +44,8 @@ site. Merging to `main` is therefore the deploy step: merge only with `ci.yml` g
 curl -s https://game-collection.bookchaowalit.com/api/health
 # {"status":"ok","service":"games-game-collection-web","commit":"<7-char sha>"}
 
-bash scripts/deploy-smoke.sh https://game-collection.bookchaowalit.com "$(git rev-parse origin/main)"
+git fetch origin main   # FETCH_HEAD is now the commit GitHub has on main, not a stale local copy
+bash scripts/deploy-smoke.sh https://game-collection.bookchaowalit.com "$(git rev-parse FETCH_HEAD)"
 ```
 
 The script checks that the home page shows "Book Arcade", that `/api/health` reports the expected commit

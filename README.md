@@ -100,7 +100,8 @@ Verify what is live:
 
 ```bash
 curl -s https://game-collection.bookchaowalit.com/api/health   # {"status":"ok",...,"commit":"<7-char sha>"}
-bash scripts/deploy-smoke.sh https://game-collection.bookchaowalit.com "$(git rev-parse origin/main)"
+git fetch origin main   # FETCH_HEAD is now the commit GitHub has on main, not a stale local copy
+bash scripts/deploy-smoke.sh https://game-collection.bookchaowalit.com "$(git rev-parse FETCH_HEAD)"
 ```
 
 The script checks the home page, that `/api/health` reports the expected commit, and one game route.
