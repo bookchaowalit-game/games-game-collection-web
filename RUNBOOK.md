@@ -61,7 +61,11 @@ There is no uptime probe. Runtime errors reach Sentry only when the DSN is set.
 2. Verify with the script and the commit of the promoted deployment:
    `bash scripts/deploy-smoke.sh https://game-collection.bookchaowalit.com <promoted-sha>`. A manual run
    of the Deploy smoke workflow expects the head of `main`, so it fails after a correct rollback.
-3. Fix on a branch, merge with CI green; the next Git deployment replaces the rolled-back one.
+3. Fix on a branch and merge with CI green. After a rollback Vercel stops pointing the production
+   domain at new deployments, so the merge builds a deployment but does not go live by itself:
+   promote the fix's deployment (dashboard: Deployments → Promote, or `vercel promote <deployment-url>`).
+   That also turns automatic production deploys from `main` back on.
+4. Verify the fix is live: `bash scripts/deploy-smoke.sh https://game-collection.bookchaowalit.com <fix-sha>`.
 
 The repository has no Git tags or releases; roll back by Vercel deployment, not by tag.
 
