@@ -1,52 +1,82 @@
 /*
- * Book Arcade look (2026-12-11): a dark arcade cabinet, the same in light and dark OS settings. Near-black glass,
- * neon magenta for the main action and cyan for links and labels, Press Start 2P for headings only (never body text),
- * Chakra Petch for reading. Signature: the featured game's cover sits behind CRT scanlines; the slow sweep only
- * runs when the visitor has not asked for reduced motion. Selectors use html:root so these values win over the
- * shared Reader shell and the light/dark :root blocks in globals.css. Contrast ratios are in DESIGN.md.
+ * Book Arcade look (2026-12-11): an arcade cabinet. Dark OS setting: near-black glass with neon magenta and cyan.
+ * Light OS setting: the same shapes and type on a pale lilac page, with deep magenta and teal that keep AA contrast.
+ * Magenta is the main action, cyan/teal is for links and labels, Press Start 2P for headings only (never body
+ * text), Chakra Petch for reading. Signature: the featured game's cover sits behind CRT scanlines; the slow sweep
+ * only runs when the visitor has not asked for reduced motion. Selectors use html:root so these values win over the
+ * shared Reader shell's :root blocks; rules that restyle the page classes at the end of globals.css start with
+ * `html` so they win over those later rules. Contrast ratios are in DESIGN.md.
  */
 html:root {
-  color-scheme: dark;
-  --ga-magenta: #ff3ea5;
-  --ga-cyan: #2de2e6;
+  color-scheme: light dark;
+  --ga-magenta: #b8146f;
+  --ga-cyan: #0a6f75;
   --ga-glass: #0b0a12;
-  --ga-cabinet: #15131f;
+  --ga-cabinet: #f1edf9;
+  --ga-glow: rgb(10 111 117 / 22%);
 
-  /* Reader shell (page frame) */
-  --rs-bg: #0b0a12;
-  --rs-surface: #15131f;
-  --rs-fg: #f2eefb;
-  --rs-muted: #b3aac8;
-  --rs-line: #2e2a40;
-  --rs-field-line: #7d7499;
-  --rs-hover: rgb(45 226 230 / 9%);
-  --rs-accent: #2de2e6;
-  --rs-button: #ff3ea5;
-  --rs-button-hover: #ff66b8;
-  --rs-on-button: #12020b;
-  --rs-focus: #2de2e6;
-  --rs-tag-bg: #241f36;
-  --rs-tag-fg: #d9d2ec;
-  --rs-code-bg: #15131f;
-  --rs-code-fg: #f2eefb;
-  --rs-quote: #ff3ea5;
+  /* Reader shell (page frame), light. The game panel tokens keep the light values in globals.css. */
+  --rs-bg: #fbf9ff;
+  --rs-surface: #f1edf9;
+  --rs-fg: #17131f;
+  --rs-muted: #5f5873;
+  --rs-line: #d6cfe6;
+  --rs-field-line: #81789a;
+  --rs-hover: rgb(10 111 117 / 8%);
+  --rs-accent: #0a6f75;
+  --rs-button: #b8146f;
+  --rs-button-hover: #9c0f5d;
+  --rs-on-button: #ffffff;
+  --rs-focus: #0a6f75;
+  --rs-tag-bg: #e6e0f2;
+  --rs-tag-fg: #4a4360;
+  --rs-code-bg: #f1edf9;
+  --rs-code-fg: #17131f;
+  --rs-quote: #b8146f;
   --rs-font: var(--font-arcade), "Noto Sans Thai", system-ui, sans-serif;
   --ga-pixel: var(--font-press-start), ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  html:root {
+    --ga-magenta: #ff3ea5;
+    --ga-cyan: #2de2e6;
+    --ga-cabinet: #15131f;
+    --ga-glow: rgb(45 226 230 / 22%);
 
-  /* Game panel tokens (globals.css), kept on the arcade's dark glass in every OS setting */
-  --paper: #110f1a;
-  --paper-raised: #1a1726;
-  --ink: #f2eefb;
-  --ink-dim: #b3aac8;
-  --ink-faint: #958cad;
-  --border: #322c47;
-  --border-soft: #241f34;
-  --accent: #ff5cb4;
-  --accent-soft: #3a1330;
-  --accent-ink: #1a0612;
-  --good: #3eba8a;
-  --warn: #dcac4f;
-  --danger: #e2704e;
+    /* Reader shell (page frame), dark */
+    --rs-bg: #0b0a12;
+    --rs-surface: #15131f;
+    --rs-fg: #f2eefb;
+    --rs-muted: #b3aac8;
+    --rs-line: #2e2a40;
+    --rs-field-line: #7d7499;
+    --rs-hover: rgb(45 226 230 / 9%);
+    --rs-accent: #2de2e6;
+    --rs-button: #ff3ea5;
+    --rs-button-hover: #ff66b8;
+    --rs-on-button: #12020b;
+    --rs-focus: #2de2e6;
+    --rs-tag-bg: #241f36;
+    --rs-tag-fg: #d9d2ec;
+    --rs-code-bg: #15131f;
+    --rs-code-fg: #f2eefb;
+    --rs-quote: #ff3ea5;
+
+    /* Game panel tokens (globals.css) on the arcade's dark glass */
+    --paper: #110f1a;
+    --paper-raised: #1a1726;
+    --ink: #f2eefb;
+    --ink-dim: #b3aac8;
+    --ink-faint: #958cad;
+    --border: #322c47;
+    --border-soft: #241f34;
+    --accent: #ff5cb4;
+    --accent-soft: #3a1330;
+    --accent-ink: #1a0612;
+    --good: #3eba8a;
+    --warn: #dcac4f;
+    --danger: #e2704e;
+  }
 }
 
 /* Cabinet glow at the top of the page: two soft neon pools, not a gradient band across the page. */
@@ -56,13 +86,13 @@ html:root {
   var(--rs-bg); }
 
 /* Top bar: marquee strip with a magenta edge. */
-.rs-top { background: rgb(11 10 18 / 92%); border-bottom: 2px solid var(--ga-magenta); }
+.rs-top { background: color-mix(in srgb, var(--rs-bg) 92%, transparent); border-bottom: 2px solid var(--ga-magenta); }
 .rs-brand { align-items: center; font-family: var(--ga-pixel); font-size: 14px; letter-spacing: .02em; color: var(--rs-fg); padding-top: 0; }
 .rs-brand small { font-family: var(--rs-font); font-size: 13px; letter-spacing: 0; }
 
 /* Pixel headings (headings only; body stays in Chakra Petch). */
 .rs-head h1, .rs-article-head h1 { font-family: var(--ga-pixel); font-size: clamp(19px, 2.9vw, 34px); font-weight: 400; letter-spacing: 0; line-height: 1.5; text-shadow: 3px 3px 0 rgb(255 62 165 / 55%); }
-.ga-title, .rs-section-head h2 { font-family: var(--ga-pixel); font-size: clamp(15px, 1.8vw, 20px); font-weight: 400; letter-spacing: 0; line-height: 1.5; color: var(--ga-cyan); }
+html .ga-title, .rs-section-head h2 { font-family: var(--ga-pixel); font-size: clamp(15px, 1.8vw, 20px); font-weight: 400; letter-spacing: 0; line-height: 1.5; color: var(--ga-cyan); }
 .rs-eyebrow { color: var(--ga-magenta); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; }
 .rs-entry-meta { color: var(--ga-cyan); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .rs-entry h2, .rs-entry h3 { font-weight: 700; }
@@ -75,17 +105,17 @@ html:root {
 .rs-tag { border: 1px solid var(--rs-field-line); border-radius: 2px; font-weight: 600; letter-spacing: .04em; }
 
 /* Game cards: cabinet panels with a hard edge that lights up cyan on hover or focus. */
-.rs-list[data-layout="cards"] .rs-entry, .ga-feature { border: 2px solid var(--rs-line); border-radius: 6px; background: var(--ga-cabinet); transition: border-color .15s ease, box-shadow .15s ease; }
-.rs-list[data-layout="cards"] .rs-entry:hover, .rs-list[data-layout="cards"] .rs-entry:focus-within { border-color: var(--ga-cyan); box-shadow: 0 0 0 1px var(--ga-cyan), 0 0 22px rgb(45 226 230 / 22%); }
+.rs-list[data-layout="cards"] .rs-entry, html .ga-feature { border: 2px solid var(--rs-line); border-radius: 6px; background: var(--ga-cabinet); transition: border-color .15s ease, box-shadow .15s ease; }
+.rs-list[data-layout="cards"] .rs-entry:hover, .rs-list[data-layout="cards"] .rs-entry:focus-within { border-color: var(--ga-cyan); box-shadow: 0 0 0 1px var(--ga-cyan), 0 0 22px var(--ga-glow); }
 .rs-entry:hover .rs-entry-link { color: var(--ga-cyan); }
-.ga-thumb { border-radius: 3px; background: var(--ga-glass); }
+html .ga-thumb { border-radius: 3px; background: var(--ga-glass); }
 .ga-stages .rs-entry { padding-left: 16px; border-left: 3px solid var(--ga-magenta); border-radius: 0; }
 .rs-list > li + li { border-top-color: var(--rs-line); }
 
 /* Signature: the featured game as a lit CRT. Magenta bezel, scanlines over the cover, and a slow light sweep. */
-.ga-feature { border-color: var(--ga-magenta); box-shadow: 0 0 0 1px var(--ga-magenta), 0 0 32px rgb(255 62 165 / 28%); }
+html .ga-feature { border-color: var(--ga-magenta); box-shadow: 0 0 0 1px var(--ga-magenta), 0 0 32px rgb(255 62 165 / 28%); }
 .ga-screen { position: relative; overflow: hidden; border-radius: 10px / 14px; background: var(--ga-glass); box-shadow: inset 0 0 0 2px #000; }
-.ga-screen .ga-thumb { border-radius: 0; }
+html .ga-screen .ga-thumb { border-radius: 0; }
 .ga-screen::before { content: ""; position: absolute; inset: 0; z-index: 1; background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0%) 0 2px, rgb(0 0 0 / 28%) 2px 3px); pointer-events: none; }
 .ga-screen::after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at center, transparent 58%, rgb(0 0 0 / 45%)); pointer-events: none; }
 .ga-screen-sweep { position: absolute; left: 0; right: 0; top: -30%; z-index: 1; height: 30%; background: linear-gradient(to bottom, transparent, rgb(255 255 255 / 7%), transparent); pointer-events: none; display: none; }
@@ -94,8 +124,8 @@ html:root {
 }
 @keyframes ga-sweep { to { transform: translateY(440%); } }
 
-.ga-facts { border-top: 2px solid var(--rs-line); }
-.ga-facts dt { color: var(--ga-cyan); letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
+html .ga-facts { border-top: 2px solid var(--rs-line); }
+html .ga-facts dt { color: var(--ga-cyan); letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
 .rs-foot { border-top: 2px solid var(--rs-line); }
 .rs-pager a { border-radius: 4px; border-width: 2px; }
 .rs-pager a strong { color: var(--ga-cyan); }
