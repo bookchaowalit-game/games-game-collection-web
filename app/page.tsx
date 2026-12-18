@@ -24,8 +24,12 @@ export default function Home() {
           <a className="rs-plain" href={SOURCE_URL}>Follow the build</a>
         </ReaderHead>
         <article className="rs-entry ga-feature">
-          {/* eslint-disable-next-line @next/next/no-img-element -- same cover file as the first card, so it loads once */}
-          <img className="ga-thumb" src={`/covers/${first.slug}.webp`} alt={first.coverAlt} width={640} height={400} loading="eager" decoding="async" />
+          {/* CRT screen: scanlines and a slow sweep drawn over the cover in app/arcade.css (sweep off for reduced motion). */}
+          <div className="ga-screen">
+            {/* eslint-disable-next-line @next/next/no-img-element -- same cover file as the first card, so it loads once */}
+            <img className="ga-thumb" src={`/covers/${first.slug}.webp`} alt={first.coverAlt} width={640} height={400} loading="eager" decoding="async" />
+            <span className="ga-screen-sweep" aria-hidden="true" />
+          </div>
           <h2><Link className="rs-entry-link" href={gamePath(first.slug)}>{first.title}</Link></h2>
           <p className="rs-entry-meta">{`Start here · ${gameMeta(first.number)}`}</p>
           <p className="rs-entry-summary">{first.summary}</p>
