@@ -35,7 +35,7 @@ Light**, **Goal Line**, **Echo Chamber**, **Pocket Foundry**, **Lantern Route**,
 hiding behind a vague "coming soon" promise. See [`PRODUCT.md`](./PRODUCT.md)
 for the product brief.
 
-## Run locally
+## Run
 
 ```bash
 npm install
@@ -75,7 +75,7 @@ lib/
 └── mcp.ts, site.ts, roadmap.ts
 ```
 
-## Checks
+## Test
 
 ```bash
 npm run lint && npm run typecheck && npm test && npm run build
@@ -87,9 +87,26 @@ adding it to `lib/games.ts`; `tests/games.test.ts` fails until the route folder,
 and canonical path all exist.
 
 Browser accessibility check (run by hand, not yet in CI): `npx playwright install chromium` once, then
-`npx playwright test e2e/a11y.spec.ts`. It builds and serves the app, then on the home page and every game
+`npm run test:e2e`. It builds and serves the app, then on the home page and every game
 route checks that axe reports no serious or critical violation and that no CSS transition or animation
 is left on under `prefers-reduced-motion: reduce`, as each page first loads.
+
+## Live
+
+https://game-collection.bookchaowalit.com (Vercel project `bookchaowalit-game-collection-frontend`,
+deployed from `main` by Vercel's Git integration; CI does not deploy).
+
+Verify what is live:
+
+```bash
+curl -s https://game-collection.bookchaowalit.com/api/health   # {"status":"ok",...,"commit":"<7-char sha>"}
+git fetch origin main   # FETCH_HEAD is now the commit GitHub has on main, not a stale local copy
+bash scripts/deploy-smoke.sh https://game-collection.bookchaowalit.com "$(git rev-parse FETCH_HEAD)"
+```
+
+The script checks the home page, that `/api/health` reports the expected commit, and one game route.
+`.github/workflows/deploy-smoke.yml` runs it after each successful Production deployment and can be
+started by hand. Deploy, health check and rollback steps: [`RUNBOOK.md`](./RUNBOOK.md).
 
 `/more-projects` redirects permanently (308) to https://bookchaowalit.com/.
 
