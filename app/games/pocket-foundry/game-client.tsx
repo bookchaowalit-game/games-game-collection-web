@@ -40,8 +40,12 @@ function tileSymbol(tile: FactoryTile): string {
   return "+";
 }
 
-function tileLabel(tile: FactoryTile): string {
-  return tile === "empty" ? "Empty slot" : `${tile} tile`;
+/** Starts with the word shown on the cell (BUILD, REMOVE, MINE, SHIPMENT) so speech input matches it. */
+function tileLabel(tile: FactoryTile, fixed: boolean): string {
+  if (tile === "empty") {
+    return "Build on empty slot";
+  }
+  return fixed ? `${tile} tile` : `Remove ${tile} tile`;
 }
 
 function blueprintLabel(blueprint: Blueprint): string {
@@ -190,7 +194,7 @@ export default function PocketFoundryGame() {
 
               return (
                 <button
-                  aria-label={`${tileLabel(tile)} at grid position ${index + 1}`}
+                  aria-label={`${tileLabel(tile, fixed)} at grid position ${index + 1}`}
                   className={cellClass}
                   disabled={fixed}
                   key={index}

@@ -143,7 +143,6 @@ export default function GridlineGame() {
 
           return (
             <button
-              aria-label={wall ? `Wall, row ${position.row + 1}, column ${position.column + 1}` : `Row ${position.row + 1}, column ${position.column + 1}${available ? ", move here" : ""}`}
               className={`tactical-cell${wall ? " tactical-cell--wall" : ""}${available ? " tactical-cell--available" : ""}${token ? ` tactical-cell--${token}` : ""}`}
               disabled={wall || state.phase !== "playing" || !available}
               key={key}
@@ -157,6 +156,10 @@ export default function GridlineGame() {
               )}
               <span aria-hidden="true" className="tactical-cell__coord">
                 {position.row + 1},{position.column + 1}
+              </span>
+              {/* The accessible name: the token and coordinate above are hidden from assistive tech. */}
+              <span className="sr-only">
+                {wall ? `Wall, row ${position.row + 1}, column ${position.column + 1}` : `Row ${position.row + 1}, column ${position.column + 1}${available ? ", move here" : ""}`}
               </span>
             </button>
           );
