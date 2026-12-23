@@ -6,6 +6,9 @@
 @import "./app-theme.css";
 /* Shared Reader shell (READER.md): the page frame. The game panels below keep the arcade tokens. */
 @import "./reader-shell.css";
+/* The arcade look over the shell and the game panels (DESIGN.md). Its html:root values win over the :root blocks
+ * below (the game panel tokens only in the dark setting), and its `html .ga-*` rules win over the page rules at the end. */
+@import "./arcade.css";
 
 /* Book Design System tokens — Game domain accent.
    See docs/systems/book-design-system.md in the solo-empire workspace. */
@@ -43,7 +46,7 @@
   --color-good: var(--good);
   --color-warn: var(--warn);
   --color-danger: var(--danger);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-arcade);
   --font-mono: var(--font-geist-mono);
   --font-pixel: var(--font-press-start);
 }

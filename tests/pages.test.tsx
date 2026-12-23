@@ -3,7 +3,7 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("next/font/google", () => ({
-  Geist: () => ({ variable: "geist" }),
+  Chakra_Petch: () => ({ variable: "arcade" }),
   Geist_Mono: () => ({ variable: "geist-mono" }),
   Press_Start_2P: () => ({ variable: "pixel" }),
 }));
@@ -110,7 +110,7 @@ describe("site", () => {
 
   it("layout puts the font variables on <html> and metadata uses the site's own domain", () => {
     const html = renderToString(<RootLayout><main /></RootLayout>) as string;
-    expect(html).toMatch(/^<html lang="en" class="geist geist-mono noto-thai pixel"/);
+    expect(html).toMatch(/^<html lang="en" class="arcade geist-mono noto-thai pixel"/);
     expect(String(metadata.metadataBase)).toBe("https://game-collection.bookchaowalit.com/");
     expect(robots().sitemap).toBe("https://game-collection.bookchaowalit.com/sitemap.xml");
     expect(sitemap()[0].url).toBe("https://game-collection.bookchaowalit.com");
