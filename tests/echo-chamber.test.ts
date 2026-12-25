@@ -12,7 +12,7 @@ import {
   selectRoom,
 } from "../lib/echo-chamber.ts";
 
-describe("Echo Chamber rules", () => {
+describe("Which Room Hums rules", () => {
   it("starts in the foyer with a full sanity meter", () => {
     assert.equal(INITIAL_STATE.currentRoom, "foyer");
     assert.equal(INITIAL_STATE.sanity, SANITY_START);

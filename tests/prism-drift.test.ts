@@ -8,7 +8,7 @@ import {
   shiftGravity,
 } from "../lib/prism-drift.ts";
 
-describe("Prism Drift rules", () => {
+describe("Three Prism Run rules", () => {
   it("starts at the lower rail with three prisms to collect", () => {
     assert.deepEqual(INITIAL_STATE.player, { x: 1, y: 5 });
     assert.equal(INITIAL_STATE.gravity, "down");

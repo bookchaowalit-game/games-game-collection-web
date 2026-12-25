@@ -29,9 +29,8 @@ approval. The twin was not edited or unarchived.
 
 A small arcade of games by [bookchaowalit](https://bookchaowalit.com), built in
 public. The first twelve playable games, **Neon Harvest**, **Signal Shift**,
-**Gridline**, **Midnight Market**, **Pulse Parade**, **Card Cascade**, **Last
-Light**, **Goal Line**, **Echo Chamber**, **Pocket Foundry**, **Lantern Route**, and
-**Prism Drift**, are now shipped. The homepage tracks the remaining arcade layer as planned work instead of
+**Gridline**, **Five Night Stall**, **Pulse Parade**, **Card Cascade**, **Six Night Scrap**, **Goal Line**, **Which Room Hums**, **Pocket Foundry**, **Lantern Route**, and
+**Three Prism Run**, are now shipped. The homepage tracks the remaining arcade layer as planned work instead of
 hiding behind a vague "coming soon" promise. See [`PRODUCT.md`](./PRODUCT.md)
 for the product brief.
 
@@ -135,7 +134,7 @@ is `coverAlt` in `lib/games.ts`; update it when the picture changes.
 ## Status
 
 Stage 1 (visual identity & shell) shipped 2026-08-04. Stage 2 (playable game
-layer) shipped with Neon Harvest, Signal Shift, Gridline, Midnight Market,
-Pulse Parade, Card Cascade, Last Light, Goal Line, Echo Chamber, Pocket Foundry,
-Lantern Route, and Prism Drift. Stage 3 (full arcade) is in progress
+layer) shipped with Neon Harvest, Signal Shift, Gridline, Five Night Stall,
+Pulse Parade, Card Cascade, Six Night Scrap, Goal Line, Which Room Hums, Pocket Foundry,
+Lantern Route, and Three Prism Run. Stage 3 (full arcade) is in progress
 — the select screen and high scores remain next.

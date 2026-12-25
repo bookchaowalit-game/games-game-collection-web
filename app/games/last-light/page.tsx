@@ -4,7 +4,7 @@ import { gamePath } from "@/lib/games";
 import LastLightGame from "./game-client";
 
 export const metadata: Metadata = {
-  title: "Last Light — Book Arcade",
+  title: "Six Night Scrap — Book Arcade",
   description:
     "A compact survival crafting game: gather scrap, protect your shelter, and endure six nights.",
   alternates: { canonical: gamePath("last-light") },

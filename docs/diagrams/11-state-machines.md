@@ -3,7 +3,7 @@
 Status: **done**. ทุกเกมมี lifecycle (`phase`) ใน lib หรือ client; ไม่มี entity ที่ persist
 ทุกเกมมี reset ที่กลับไปสถานะเริ่มต้น (ไม่วาดซ้ำในทุกภาพ)
 
-## Plan → resolve games (Midnight Market, Last Light, Goal Line, Pocket Foundry)
+## Plan → resolve games (Five Night Stall, Six Night Scrap, Goal Line, Pocket Foundry)
 
 ```mermaid
 stateDiagram-v2
@@ -16,7 +16,7 @@ stateDiagram-v2
   lost --> planning: reset
 ```
 
-เงื่อนไขจริง: Midnight Market `openMarket` — หลังวันสุดท้าย `cash >= TARGET_CASH (420)` = won; Last Light `resolveNight` — `health <= 0` = lost, ครบ `NIGHT_COUNT (6)` = won;
+เงื่อนไขจริง: Five Night Stall `openMarket` — หลังวันสุดท้าย `cash >= TARGET_CASH (420)` = won; Six Night Scrap `resolveNight` — `health <= 0` = lost, ครบ `NIGHT_COUNT (6)` = won;
 Goal Line `takeShot` — ครบ `SHOT_COUNT (5)` แล้ว `goals >= GOAL_TARGET (3)` = won; Pocket Foundry `runCycle` — `shipments >= 3` = won (ได้ก่อน cycle สุดท้าย), `cycle >= CYCLE_LIMIT (8)` = lost
 
 Sources: `lib/midnight-market.ts`, `lib/last-light.ts`, `lib/goal-line.ts`, `lib/pocket-foundry.ts`
@@ -54,7 +54,7 @@ stateDiagram-v2
 
 Sources: `app/games/pulse-parade/game-client.tsx` (`syncState(INITIAL_STATE)`), `app/games/neon-harvest/game-client.tsx` (`type Phase`, `finishRound`), `lib/neon-harvest.ts` (`ROUND_SECONDS`), `lib/pulse-parade.ts` (`tickPulse`, `TARGET_HITS = 8`, `ROUND_END_MS`)
 
-## Move / choice games (Gridline, Prism Drift, Lantern Route, Echo Chamber)
+## Move / choice games (Gridline, Three Prism Run, Lantern Route, Which Room Hums)
 
 ```mermaid
 stateDiagram-v2
@@ -66,7 +66,7 @@ stateDiagram-v2
   lost --> active: reset
 ```
 
-`active` = `playing` (Gridline, Prism Drift, Lantern Route) หรือ `investigating` (Echo Chamber)
+`active` = `playing` (Gridline, Three Prism Run, Lantern Route) หรือ `investigating` (Which Room Hums)
 
 Sources: `lib/gridline.ts` (`advanceTurn`, `MAX_TURNS = 28`), `lib/prism-drift.ts`, `lib/lantern-route.ts` (`chooseStoryChoice`, `LanternEnding`), `lib/echo-chamber.ts` (`nameSource`, `ORIGIN_ROOM = "attic"`)
 
