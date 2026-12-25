@@ -4,7 +4,7 @@ import { gamePath } from "@/lib/games";
 import EchoChamberGame from "./game-client";
 
 export const metadata: Metadata = {
-  title: "Echo Chamber — Book Arcade",
+  title: "Which Room Hums — Book Arcade",
   description:
     "A compact horror deduction game: explore six rooms, collect impossible evidence, and name where the echo begins.",
   alternates: { canonical: gamePath("echo-chamber") },

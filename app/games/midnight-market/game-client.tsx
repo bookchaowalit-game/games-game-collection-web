@@ -101,7 +101,7 @@ export default function MidnightMarketGame() {
   };
 
   return (
-    <section aria-label="Midnight Market game" className="game-panel">
+    <section aria-label="Five Night Stall game" className="game-panel">
       <div className="game-hud" role="status" aria-live="polite">
         <div>
           <span className="game-hud__label">DAY</span>

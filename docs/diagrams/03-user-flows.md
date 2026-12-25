@@ -33,18 +33,18 @@ flowchart LR
   end
   subgraph Turn["Turn based - button or key per action"]
     T1["Gridline - move on 6x6 grid, enemies chase"]
-    T2["Prism Drift - move and flip gravity"]
+    T2["Three Prism Run - move and flip gravity"]
     T3["Card Cascade - play cards, end turn, pick reward"]
     T4["Signal Shift - rotate tiles, hint, reset"]
   end
   subgraph Plan["Plan then resolve - planning to summary"]
-    P1["Midnight Market - 5 days"]
-    P2["Last Light - 6 nights"]
+    P1["Five Night Stall - 5 days"]
+    P2["Six Night Scrap - 6 nights"]
     P3["Goal Line - 5 shots"]
     P4["Pocket Foundry - up to 8 cycles"]
   end
   subgraph Choice["Choice driven"]
-    C1["Echo Chamber - explore rooms, gather evidence, name source"]
+    C1["Which Room Hums - explore rooms, gather evidence, name source"]
     C2["Lantern Route - 5 chapters of story choices"]
   end
 ```

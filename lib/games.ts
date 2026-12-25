@@ -45,7 +45,7 @@ export const GAMES: readonly Game[] = [
   {
     number: 4,
     slug: "midnight-market",
-    title: "Midnight Market",
+    title: "Five Night Stall",
     summary:
       "A five-day business simulation about stock, pricing, demand, cash flow, and reputation.",
     coverAlt:
@@ -72,7 +72,7 @@ export const GAMES: readonly Game[] = [
   {
     number: 7,
     slug: "last-light",
-    title: "Last Light",
+    title: "Six Night Scrap",
     summary:
       "A survival crafting game about scrap, batteries, shelter, and six nights of resource pressure.",
     coverAlt:
@@ -90,7 +90,7 @@ export const GAMES: readonly Game[] = [
   {
     number: 9,
     slug: "echo-chamber",
-    title: "Echo Chamber",
+    title: "Which Room Hums",
     summary:
       "A horror deduction game about exploring six rooms, collecting impossible evidence, and naming the true source.",
     coverAlt:
@@ -117,7 +117,7 @@ export const GAMES: readonly Game[] = [
   {
     number: 12,
     slug: "prism-drift",
-    title: "Prism Drift",
+    title: "Three Prism Run",
     summary:
       "A gravity-shifting platformer about collecting three prisms, avoiding the seam, and finding the exit.",
     coverAlt:

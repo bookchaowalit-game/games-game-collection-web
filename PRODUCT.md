@@ -12,7 +12,7 @@ small game quickly and understand that the arcade grows one experiment at a time
 
 The collection needs real playable proof points rather than a static gallery or
 an oversized promise to build every genre at once. Neon Harvest, Signal Shift,
-Gridline, Midnight Market, Pulse Parade, Card Cascade, Last Light, Goal Line, Echo Chamber, Pocket Foundry, Lantern Route, and Prism Drift now
+Gridline, Five Night Stall, Pulse Parade, Card Cascade, Six Night Scrap, Goal Line, Which Room Hums, Pocket Foundry, Lantern Route, and Three Prism Run now
 establish twelve bounded loops — action, logic, tactical strategy, business
 simulation, rhythm timing, roguelite deck-building, survival crafting, sports
 arcade, horror deduction, automation, interactive narrative, and gravity
@@ -29,8 +29,8 @@ game with an honest next step.**
 ## What makes it different from a generic template
 
 - No fictional "coming soon" filler pretending to be a game. Neon Harvest,
-  Signal Shift, Gridline, Midnight Market, Pulse Parade, Card Cascade, Last Light,
-  Goal Line, Echo Chamber, Pocket Foundry, Lantern Route, and Prism Drift are real playable slices, while the select screen,
+  Signal Shift, Gridline, Five Night Stall, Pulse Parade, Card Cascade, Six Night Scrap,
+  Goal Line, Which Room Hums, Pocket Foundry, Lantern Route, and Three Prism Run are real playable slices, while the select screen,
   high scores, and future games remain explicitly planned.
 - Arcade-cabinet visual language (marquee-style pixel type used sparingly,
   coin-slot/press-button micro-interactions on the primary CTA) instead of a
@@ -64,18 +64,18 @@ game with an honest next step.**
 The page now links to twelve deterministic client-side games: Neon Harvest, an
 arcade action game with keyboard and touch controls; Signal Shift, a circuit
 logic puzzle with a hint and reset loop; Gridline, a turn-based tactical game
-with pursuit AI; Midnight Market, a five-day business simulation with stock,
+with pursuit AI; Five Night Stall, a five-day business simulation with stock,
 pricing, demand, cash, and reputation choices; and Pulse Parade, a rhythm game
 with timing windows and combo scoring; and Card Cascade, a four-room roguelite
-deck-builder with energy, enemy intent, and card rewards; and Last Light, a
+deck-builder with energy, enemy intent, and card rewards; and Six Night Scrap, a
 six-night survival crafting game with resource pressure and shelter upgrades; and
 Goal Line, a five-shot sports arcade game about reading the keeper and choosing
-the right corner and height; and Echo Chamber, a horror deduction game about
+the right corner and height; and Which Room Hums, a horror deduction game about
 exploring six rooms, spending sanity on evidence, and naming the true source; and
 Pocket Foundry, an automation puzzle about placing machines into a connected
 production chain and shipping three cycles; Lantern Route, an interactive
 narrative about carrying a lantern through five chapters with branching endings;
-and Prism Drift, a gravity-shifting platformer about collecting prisms and
+and Three Prism Run, a gravity-shifting platformer about collecting prisms and
 reaching an exit.
 The homepage still separates shipped games from the remaining arcade
 infrastructure so the build status stays verifiable.

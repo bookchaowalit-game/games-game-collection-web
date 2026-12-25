@@ -4,7 +4,7 @@ import { gamePath } from "@/lib/games";
 import PrismDriftGame from "./game-client";
 
 export const metadata: Metadata = {
-  title: "Prism Drift — Book Arcade",
+  title: "Three Prism Run — Book Arcade",
   description:
     "A compact gravity-shifting platformer: collect three prisms, avoid the seam, and drift into the exit.",
   alternates: { canonical: gamePath("prism-drift") },

@@ -120,7 +120,7 @@ export default function PrismDriftGame() {
   };
 
   return (
-    <section aria-label="Prism Drift game" className="game-panel">
+    <section aria-label="Three Prism Run game" className="game-panel">
       <div className="game-hud" role="status" aria-live="polite">
         <div>
           <span className="game-hud__label">PRISMS</span>
@@ -149,7 +149,7 @@ export default function PrismDriftGame() {
       </div>
 
       <div
-        aria-label="Prism Drift level"
+        aria-label="Three Prism Run level"
         className="drift-board"
         role="group"
         style={{ gridTemplateColumns: `repeat(${GRID_WIDTH}, minmax(0, 1fr))` }}
@@ -189,7 +189,7 @@ export default function PrismDriftGame() {
         <span><i className="drift-legend__swatch drift-legend__swatch--hazard" /> Hazard</span>
       </div>
 
-      <div className="drift-controls" aria-label="Prism Drift controls">
+      <div className="drift-controls" aria-label="Three Prism Run controls">
         <button aria-label="Shift gravity up" className="drift-control drift-control--up" disabled={!isPlaying} onClick={() => gravity("up")} type="button">↑</button>
         <button aria-label="Move left" className="drift-control drift-control--left" disabled={!isPlaying} onClick={() => move(-1)} type="button">←</button>
         <button aria-label="Shift gravity down" className="drift-control drift-control--down" disabled={!isPlaying} onClick={() => gravity("down")} type="button">↓</button>

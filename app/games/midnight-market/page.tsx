@@ -4,7 +4,7 @@ import { gamePath } from "@/lib/games";
 import MidnightMarketGame from "./game-client";
 
 export const metadata: Metadata = {
-  title: "Midnight Market — Book Arcade",
+  title: "Five Night Stall — Book Arcade",
   description:
     "A compact business simulation: plan stock, set prices, and grow a night market stall over five days.",
   alternates: { canonical: gamePath("midnight-market") },

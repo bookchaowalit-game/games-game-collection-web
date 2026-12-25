@@ -109,7 +109,7 @@ export default function LastLightGame() {
   };
 
   return (
-    <section aria-label="Last Light game" className="game-panel">
+    <section aria-label="Six Night Scrap game" className="game-panel">
       <div className="game-hud" role="status" aria-live="polite">
         <div>
           <span className="game-hud__label">NIGHT</span>

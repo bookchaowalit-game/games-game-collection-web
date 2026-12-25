@@ -8,15 +8,15 @@ Status: **done**. Test runner: `node --experimental-strip-types --test tests/**/
 | Neon Harvest rules | yes (4) | – | **gap** | `tests/neon-harvest.test.ts` |
 | Signal Shift rules | yes (5) | – | **gap** | `tests/signal-shift.test.ts` |
 | Gridline rules | yes (6) | – | **gap** | `tests/gridline.test.ts` |
-| Midnight Market rules | yes (5) | – | **gap** | `tests/midnight-market.test.ts` |
+| Five Night Stall rules | yes (5) | – | **gap** | `tests/midnight-market.test.ts` |
 | Pulse Parade rules | yes (6) | – | **gap** | `tests/pulse-parade.test.ts` |
 | Card Cascade rules | yes (7) | – | **gap** | `tests/card-cascade.test.ts` |
-| Last Light rules | yes (8) | – | **gap** | `tests/last-light.test.ts` |
+| Six Night Scrap rules | yes (8) | – | **gap** | `tests/last-light.test.ts` |
 | Goal Line rules | yes (7) | – | **gap** | `tests/goal-line.test.ts` |
-| Echo Chamber rules | yes (8) | – | **gap** | `tests/echo-chamber.test.ts` |
+| Which Room Hums rules | yes (8) | – | **gap** | `tests/echo-chamber.test.ts` |
 | Pocket Foundry rules | yes (8) | – | **gap** | `tests/pocket-foundry.test.ts` |
 | Lantern Route rules | yes (7) | – | **gap** | `tests/lantern-route.test.ts` |
-| Prism Drift rules | yes (6) | – | **gap** | `tests/prism-drift.test.ts` |
+| Three Prism Run rules | yes (6) | – | **gap** | `tests/prism-drift.test.ts` |
 | Game clients (`game-client.tsx` x12) | **gap** | – | **gap** | — |
 | Catalog ↔ routes, homepage links, canonicals, OG files, layout images | – | yes (file-structure checks, 9) | – | `tests/games.test.ts` |
 | Sitemap | – | yes (in games.test) | – | `tests/games.test.ts` |

@@ -91,7 +91,7 @@ export default function EchoChamberGame() {
   };
 
   return (
-    <section aria-label="Echo Chamber game" className="game-panel">
+    <section aria-label="Which Room Hums game" className="game-panel">
       <div className="game-hud" role="status" aria-live="polite">
         <div>
           <span className="game-hud__label">SANITY</span>

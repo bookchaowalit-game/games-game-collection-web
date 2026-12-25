@@ -11,7 +11,7 @@ import {
   type MarketState,
 } from "../lib/midnight-market.ts";
 
-describe("Midnight Market rules", () => {
+describe("Five Night Stall rules", () => {
   it("makes demand respond to price and reputation", () => {
     const day = MARKET_DAYS[0];
 

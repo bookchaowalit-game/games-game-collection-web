@@ -11,7 +11,7 @@ import {
   resolveNight,
 } from "../lib/last-light.ts";
 
-describe("Last Light rules", () => {
+describe("Six Night Scrap rules", () => {
   it("starts with a planning state and a readable first forecast", () => {
     assert.equal(INITIAL_STATE.phase, "planning");
     assert.equal(INITIAL_STATE.night, 0);
