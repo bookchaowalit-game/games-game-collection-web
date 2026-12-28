@@ -67,12 +67,34 @@ app/
 └── globals.css          # Reader shell import, plus the arcade tokens the game panels use
 components/
 ├── reader-shell.tsx     # shared Reader shell pieces
+├── browser-frames.ts    # the browser clock and frame callbacks for the engine loop
 └── arcade.tsx           # ArcadeFrame (top bar + footer) and GamePage (head, game, facts, previous/next)
 lib/
 ├── games.ts             # game catalog (source of truth for sitemap, headers, MCP)
 ├── <game>.ts            # pure rules for each game, unit-tested in tests/
+├── engine.ts            # fixed time step loop, collision helpers, input state
 └── mcp.ts, site.ts, roadmap.ts
 ```
+
+## Shared engine
+
+[`lib/engine.ts`](./lib/engine.ts) has no DOM access; the client passes in the clock and frame callbacks.
+
+| Part | What it does | Used by |
+|---|---|---|
+| `createFixedStep`, `startLoop` | turns frames into equal game steps | Neon Harvest (240 steps a second), Pulse Parade (1,000) |
+| `overlapsBox`, `isInGrid` | square hit boxes (touching is not a hit), grid bounds | Neon Harvest, Three Prism Run |
+| `actionForKey`, `createInputState` | key bindings, held keys | Neon Harvest; Pulse Parade and Three Prism Run use the bindings only |
+
+Limits:
+
+- One frame adds at most 50 ms of game time. A long pause does not make the game jump, and below 20 frames a second
+  the game runs slower than the clock.
+- Input is read once per frame, so a press takes effect on the next frame. `tests/engine.test.ts` shows equal results
+  at 30, 60 and 144 frames a second for inputs that change at moments all three rates share.
+- There is no interpolation between steps, no touch or gamepad handling, and no physics beyond box overlap. Collisions
+  are checked at each step, so anything that crosses a whole box within one step would be missed.
+- The other games are turn-based and do not use the engine.
 
 ## Test
 

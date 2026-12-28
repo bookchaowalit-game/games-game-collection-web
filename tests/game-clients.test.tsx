@@ -164,3 +164,15 @@ describe("Three Prism Run on screen", () => {
     expect(text()).toContain("0/3");
   });
 });
+
+describe("Pulse Parade after a long pause", () => {
+  it("carries on from where it was instead of jumping to the end", () => {
+    mount(PulseParadeGame);
+    key("keydown", " ");
+    for (let at = 0; at < 1000; at += 10) frame(10);
+    frame(60_000);
+    expect(text()).not.toContain("BEAT LOST");
+    key("keydown", "a");
+    expect(host.querySelector(".pulse-feedback")!.textContent).toBe("PERFECT");
+  });
+});
