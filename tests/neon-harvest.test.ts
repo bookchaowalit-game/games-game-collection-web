@@ -52,3 +52,14 @@ describe("Neon Harvest rules", () => {
     );
   });
 });
+
+describe("Neon Harvest collision edges", () => {
+  it("does not count boxes that only touch", () => {
+    const spark = { x: 50, y: 50, size: 4.5 };
+    assert.equal(overlaps({ x: 55.75, y: 50, size: PLAYER_SIZE }, spark), false);
+    assert.equal(overlaps({ x: 55.749, y: 50, size: PLAYER_SIZE }, spark), true);
+    assert.equal(overlaps({ x: 50, y: 55.75, size: PLAYER_SIZE }, spark), false);
+    // A corner needs both axes.
+    assert.equal(overlaps({ x: 55, y: 56, size: PLAYER_SIZE }, spark), false);
+  });
+});
