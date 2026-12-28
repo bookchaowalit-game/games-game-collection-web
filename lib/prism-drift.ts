@@ -1,3 +1,5 @@
+import { isInGrid } from "./engine";
+
 export type Gravity = "up" | "down";
 export type DriftPhase = "playing" | "won" | "lost";
 export type DriftPoint = { x: number; y: number };
@@ -36,12 +38,7 @@ function indexFor(point: DriftPoint): number {
 }
 
 function cellAt(point: DriftPoint): string {
-  if (
-    point.x < 0 ||
-    point.x >= GRID_WIDTH ||
-    point.y < 0 ||
-    point.y >= GRID_HEIGHT
-  ) {
+  if (!isInGrid(point.x, point.y, GRID_WIDTH, GRID_HEIGHT)) {
     return "#";
   }
 
