@@ -14,7 +14,7 @@ flowchart LR
   end
   subgraph BuildTime["Build time"]
     NPMR["npm registry - package-lock.json"]
-    GF["Google Fonts - next/font download"]
+    GF["Fonts: own files in public/fonts"]
     VB["Vercel build - Node 24.x"]
   end
   subgraph Delivery["Delivery"]
@@ -38,7 +38,7 @@ flowchart LR
   ARC -.-> PORT
 ```
 
-Sources: `package.json`, `package-lock.json`, `app/layout.tsx` (`next/font/google`), `lib/sentry.ts`, `instrumentation*.ts`, `.github/workflows/ci.yml`, `app/more-projects/page.tsx`, `app/page.tsx`, `vercel project inspect`
+Sources: `package.json`, `package-lock.json`, `app/layout.tsx`, `app/fonts.ts`, `lib/sentry.ts`, `instrumentation*.ts`, `.github/workflows/ci.yml`, `app/more-projects/page.tsx`, `app/page.tsx`, `vercel project inspect`
 
 ## Open questions
 

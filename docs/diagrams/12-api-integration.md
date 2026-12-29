@@ -28,7 +28,7 @@ flowchart LR
   SMOKE["GitHub Actions deploy-smoke"] -->|"GET"| HL
   INST -->|"errors via @sentry/nextjs"| SENTRY["Sentry"]
   PG -->|"errors via browser SDK"| SENTRY
-  GF["Google Fonts"] -->|"next/font downloads at build"| PG
+  GF["Fonts: own files in public/fonts"] -->|"own files"| PG
   PG -->|"outbound links only"| GH["github.com"]
   PG -->|"outbound links only"| SIB["sibling *.vercel.app apps"]
   VGIT["Vercel Git integration"] -->|"env VERCEL_GIT_COMMIT_SHA"| HL
