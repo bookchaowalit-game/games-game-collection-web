@@ -1,20 +1,8 @@
 import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Chakra_Petch, Geist_Mono, Press_Start_2P } from "next/font/google";
+import { arcadeSans, geistMono, pressStart, preloadFonts } from "./fonts";
 import "./globals.css";
-
-// Reading face for the whole frame: Chakra Petch, squared like arcade lettering, with Thai and Latin glyphs.
-const arcadeSans = Chakra_Petch({
-  variable: "--font-arcade",
-  subsets: ["latin", "thai"],
-  weight: ["400", "600", "700"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 // Thai fallback (ADR-0007 thai-font) behind Chakra Petch.
 // Self-hosted in app/fonts (see app/fonts/README.md), so no build-time Google Fonts request.
@@ -23,14 +11,6 @@ const notoSansThai = localFont({
   weight: "100 900",
   variable: "--font-noto-sans-thai",
   display: "swap",
-});
-
-// Pixel face: headings and the brand (app/arcade.css), and inside the game panels (scores, labels).
-// Never for paragraph text; an 8-bit face is illegible at body size.
-const pressStart = Press_Start_2P({
-  variable: "--font-press-start",
-  weight: "400",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -79,6 +59,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  preloadFonts(arcadeSans, geistMono, pressStart);
   // Font variables go on <html>, not <body>: the app's @theme and :root values read them there.
   return (
     <html

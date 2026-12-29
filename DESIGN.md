@@ -57,7 +57,7 @@ The vendored `app/design-floor/tokens.css` (`css-vars` 1.0.0) is unchanged. This
 
 App-only colours used for text (all at least 4.5:1 on the surfaces they sit on): `--ink-faint` `#63696c` light / `#8f9497` dark; `--warn` `#7d5a12` light / `#dcac4f` dark.
 
-Fonts: `--font-sans` is Chakra Petch (Latin and Thai) followed by Noto Sans Thai (Thai fallback, `next/font/google`, loaded on `<html>`). Geist Mono stays for game-panel numbers; Press Start 2P now also sets the headings.
+Fonts: `--font-sans` is Chakra Petch (Latin and Thai) followed by Noto Sans Thai (Thai fallback, `app/fonts.ts`, loaded on `<html>`). Geist Mono stays for game-panel numbers; Press Start 2P now also sets the headings.
 
 Radii (kept at the app's Tailwind values): `--radius-sm` `0.25rem`, `--radius-md` `0.375rem`, `--radius-lg` `0.5rem`.
 
