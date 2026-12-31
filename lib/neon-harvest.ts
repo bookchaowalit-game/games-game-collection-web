@@ -1,3 +1,5 @@
+import { overlapsBox } from "./engine";
+
 export type Vector = {
   x: number;
   y: number;
@@ -69,12 +71,7 @@ export function movePlayer(
   };
 }
 
-export function overlaps(first: Actor, second: Actor): boolean {
-  return (
-    Math.abs(first.x - second.x) < (first.size + second.size) / 2 &&
-    Math.abs(first.y - second.y) < (first.size + second.size) / 2
-  );
-}
+export const overlaps: (first: Actor, second: Actor) => boolean = overlapsBox;
 
 export function collectTargets(
   position: Vector,
@@ -106,4 +103,48 @@ export function getHazardPosition(hazard: Hazard, elapsedSeconds: number): Vecto
       BOARD_SIZE - hazard.size / 2,
     ),
   };
+}
+
+/** Game steps per second: short enough to move smoothly on screens up to 240 Hz. */
+export const STEP_SECONDS = 1 / 240;
+
+export type HarvestRound = {
+  position: Vector;
+  collected: ReadonlySet<number>;
+  elapsedSeconds: number;
+  outcome: "playing" | "won" | "lost";
+};
+
+export function startHarvestRound(): HarvestRound {
+  return { position: START_POSITION, collected: new Set(), elapsedSeconds: 0, outcome: "playing" };
+}
+
+/** One step of a round. A sentry hit beats the last spark, and the last spark beats the clock. */
+export function stepHarvest(
+  round: HarvestRound,
+  direction: Vector,
+  deltaSeconds = STEP_SECONDS,
+): HarvestRound {
+  if (round.outcome !== "playing") {
+    return round;
+  }
+
+  const elapsedSeconds = Math.min(round.elapsedSeconds + deltaSeconds, ROUND_SECONDS);
+  const position = movePlayer(round.position, direction, deltaSeconds);
+  const collected = collectTargets(position, TARGETS, round.collected);
+  const hazardHit = HAZARDS.some((hazard) =>
+    overlaps(
+      { ...position, size: PLAYER_SIZE },
+      { ...getHazardPosition(hazard, elapsedSeconds), size: hazard.size },
+    ),
+  );
+  const outcome = hazardHit
+    ? "lost"
+    : collected.size === TARGETS.length
+      ? "won"
+      : elapsedSeconds >= ROUND_SECONDS
+        ? "lost"
+        : "playing";
+
+  return { position, collected, elapsedSeconds, outcome };
 }

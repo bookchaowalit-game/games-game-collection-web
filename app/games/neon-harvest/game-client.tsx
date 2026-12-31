@@ -1,21 +1,34 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { browserFrames } from "@/components/browser-frames";
+import { createInputState, startLoop, type KeyBindings } from "@/lib/engine";
 import {
   HAZARDS,
   ROUND_SECONDS,
   START_POSITION,
+  STEP_SECONDS,
   TARGETS,
-  collectTargets,
   getHazardPosition,
-  movePlayer,
-  overlaps,
+  startHarvestRound,
+  stepHarvest,
   type Vector,
 } from "@/lib/neon-harvest";
 
 type Phase = "ready" | "playing" | "won" | "lost";
 
 const ZERO_DIRECTION: Vector = { x: 0, y: 0 };
+
+const MOVE_KEYS: KeyBindings<"left" | "right" | "up" | "down"> = {
+  arrowleft: "left",
+  a: "left",
+  arrowright: "right",
+  d: "right",
+  arrowup: "up",
+  w: "up",
+  arrowdown: "down",
+  s: "down",
+};
 
 function positionStyle(position: Vector) {
   return {
@@ -31,11 +44,8 @@ export default function NeonHarvestGame() {
   const [collectedIds, setCollectedIds] = useState<ReadonlySet<number>>(new Set());
 
   const phaseRef = useRef<Phase>("ready");
-  const positionRef = useRef<Vector>(START_POSITION);
+  const roundRef = useRef(startHarvestRound());
   const directionRef = useRef<Vector>(ZERO_DIRECTION);
-  const collectedRef = useRef<Set<number>>(new Set());
-  const elapsedRef = useRef(0);
-  const frameRef = useRef<number | null>(null);
 
   const finishRound = useCallback((nextPhase: Exclude<Phase, "ready" | "playing">) => {
     phaseRef.current = nextPhase;
@@ -45,10 +55,8 @@ export default function NeonHarvestGame() {
 
   const startRound = useCallback(() => {
     phaseRef.current = "playing";
-    positionRef.current = START_POSITION;
+    roundRef.current = startHarvestRound();
     directionRef.current = ZERO_DIRECTION;
-    collectedRef.current = new Set();
-    elapsedRef.current = 0;
     setPosition(START_POSITION);
     setCollectedIds(new Set());
     setElapsedSeconds(0);
@@ -60,93 +68,41 @@ export default function NeonHarvestGame() {
       return;
     }
 
-    let lastFrame = performance.now();
+    return startLoop({
+      scheduler: browserFrames,
+      stepMs: STEP_SECONDS * 1000,
+      step: () => {
+        roundRef.current = stepHarvest(roundRef.current, directionRef.current);
+        return roundRef.current.outcome === "playing";
+      },
+      render: () => {
+        const round = roundRef.current;
+        setPosition(round.position);
+        setElapsedSeconds(round.elapsedSeconds);
+        setCollectedIds(round.collected);
 
-    const tick = (now: number) => {
-      if (phaseRef.current !== "playing") {
-        return;
-      }
-
-      const deltaSeconds = Math.min((now - lastFrame) / 1000, 0.05);
-      lastFrame = now;
-
-      const nextElapsed = Math.min(elapsedRef.current + deltaSeconds, ROUND_SECONDS);
-      const nextPosition = movePlayer(
-        positionRef.current,
-        directionRef.current,
-        deltaSeconds,
-      );
-      const nextCollected = collectTargets(
-        nextPosition,
-        TARGETS,
-        collectedRef.current,
-      );
-      const collectedChanged = nextCollected.size !== collectedRef.current.size;
-      const hazardHit = HAZARDS.some((hazard) =>
-        overlaps(
-          { ...nextPosition, size: 7 },
-          { ...getHazardPosition(hazard, nextElapsed), size: hazard.size },
-        ),
-      );
-
-      positionRef.current = nextPosition;
-      collectedRef.current = nextCollected;
-      elapsedRef.current = nextElapsed;
-      setPosition(nextPosition);
-      setElapsedSeconds(nextElapsed);
-
-      if (collectedChanged) {
-        setCollectedIds(nextCollected);
-      }
-
-      if (hazardHit) {
-        finishRound("lost");
-        return;
-      }
-
-      if (nextCollected.size === TARGETS.length) {
-        finishRound("won");
-        return;
-      }
-
-      if (nextElapsed >= ROUND_SECONDS) {
-        finishRound("lost");
-        return;
-      }
-
-      frameRef.current = requestAnimationFrame(tick);
-    };
-
-    frameRef.current = requestAnimationFrame(tick);
-
-    return () => {
-      if (frameRef.current !== null) {
-        cancelAnimationFrame(frameRef.current);
-      }
-    };
+        if (round.outcome !== "playing") {
+          finishRound(round.outcome);
+        }
+      },
+    });
   }, [finishRound, phase]);
 
   useEffect(() => {
-    const pressedKeys = new Set<string>();
+    const input = createInputState(MOVE_KEYS);
 
     const updateDirection = () => {
-      const left = pressedKeys.has("arrowleft") || pressedKeys.has("a");
-      const right = pressedKeys.has("arrowright") || pressedKeys.has("d");
-      const up = pressedKeys.has("arrowup") || pressedKeys.has("w");
-      const down = pressedKeys.has("arrowdown") || pressedKeys.has("s");
-
       directionRef.current = {
-        x: Number(right) - Number(left),
-        y: Number(down) - Number(up),
+        x: input.axis("left", "right"),
+        y: input.axis("up", "down"),
       };
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
       const key = event.key.toLowerCase();
 
-      if (["arrowleft", "arrowright", "arrowup", "arrowdown", "w", "a", "s", "d"].includes(key)) {
+      if (input.press(key) !== undefined) {
         event.preventDefault();
-        pressedKeys.add(key);
         updateDirection();
       }
 
@@ -161,7 +117,7 @@ export default function NeonHarvestGame() {
     };
 
     const onKeyUp = (event: KeyboardEvent) => {
-      pressedKeys.delete(event.key.toLowerCase());
+      input.release(event.key);
       updateDirection();
     };
 

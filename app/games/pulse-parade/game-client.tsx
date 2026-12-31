@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { browserFrames } from "@/components/browser-frames";
+import { actionForKey, startLoop, type KeyBindings } from "@/lib/engine";
 import {
   INITIAL_STATE,
   LANE_KEYS,
@@ -15,6 +17,10 @@ import {
   type NoteLane,
   type PulseState,
 } from "@/lib/pulse-parade";
+
+const LANE_BINDINGS: KeyBindings<NoteLane> = Object.fromEntries(
+  LANE_KEYS.map((key, lane) => [key.toLowerCase(), lane as NoteLane]),
+);
 
 function judgementCopy(judgement: PulseState["lastJudgement"]): string {
   if (judgement === "perfect") {
@@ -65,26 +71,16 @@ export default function PulseParadeGame() {
       return undefined;
     }
 
-    let frame = 0;
-    let previousTime = performance.now();
-
-    const update = (now: number) => {
-      const delta = now - previousTime;
-      previousTime = now;
-      const current = stateRef.current;
-      const nextState = tickPulse(current, current.elapsedMs + delta);
-
-      stateRef.current = nextState;
-      setState(nextState);
-
-      if (nextState.phase === "playing") {
-        frame = requestAnimationFrame(update);
-      }
-    };
-
-    frame = requestAnimationFrame(update);
-
-    return () => cancelAnimationFrame(frame);
+    return startLoop({
+      scheduler: browserFrames,
+      // One millisecond steps keep the timing windows exact.
+      stepMs: 1,
+      step: () => {
+        stateRef.current = tickPulse(stateRef.current, stateRef.current.elapsedMs + 1);
+        return stateRef.current.phase === "playing";
+      },
+      render: () => setState(stateRef.current),
+    });
   }, [state.phase]);
 
   useEffect(() => {
@@ -101,14 +97,14 @@ export default function PulseParadeGame() {
         return;
       }
 
-      const laneIndex = LANE_KEYS.indexOf(event.key.toUpperCase() as (typeof LANE_KEYS)[number]);
+      const lane = actionForKey(LANE_BINDINGS, event.key);
 
-      if (laneIndex < 0 || stateRef.current.phase !== "playing") {
+      if (lane === undefined || stateRef.current.phase !== "playing") {
         return;
       }
 
       event.preventDefault();
-      pressLane(laneIndex as NoteLane);
+      pressLane(lane);
     };
 
     window.addEventListener("keydown", onKeyDown);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { actionForKey, type KeyBindings } from "@/lib/engine";
 import {
   GRID_HEIGHT,
   GRID_WIDTH,
@@ -13,6 +14,18 @@ import {
   type DriftState,
   type Gravity,
 } from "@/lib/prism-drift";
+
+const DRIFT_KEYS: KeyBindings<Gravity | "left" | "right" | "reset"> = {
+  arrowleft: "left",
+  a: "left",
+  arrowright: "right",
+  d: "right",
+  arrowup: "up",
+  w: "up",
+  arrowdown: "down",
+  s: "down",
+  r: "reset",
+};
 
 function cellLabel(cell: string, collected: boolean): string {
   if (cell === "#") {
@@ -83,23 +96,23 @@ export default function PrismDriftGame() {
         return;
       }
 
-      const key = event.key.toLowerCase();
-      if (!["arrowleft", "arrowright", "arrowup", "arrowdown", "a", "d", "w", "s", "r"].includes(key)) {
+      const action = actionForKey(DRIFT_KEYS, event.key);
+      if (action === undefined) {
         return;
       }
 
       event.preventDefault();
       setState((currentState) => {
-        if (key === "r") {
+        if (action === "reset") {
           return resetPrismDrift();
         }
-        if (key === "arrowleft" || key === "a") {
+        if (action === "left") {
           return moveHorizontal(currentState, -1);
         }
-        if (key === "arrowright" || key === "d") {
+        if (action === "right") {
           return moveHorizontal(currentState, 1);
         }
-        return shiftGravity(currentState, key === "arrowup" || key === "w" ? "up" : "down");
+        return shiftGravity(currentState, action);
       });
     };
 
