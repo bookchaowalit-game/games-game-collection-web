@@ -12,7 +12,7 @@ C4Context
   System_Ext(vercel, "Vercel", "Hosting, Git integration, CDN")
   System_Ext(github, "GitHub", "Repo, Actions CI and deploy smoke")
   System_Ext(sentry, "Sentry", "Error reporting when DSN set")
-  System_Ext(gfonts, "Google Fonts", "Geist, Geist Mono, Press Start 2P via next/font at build")
+  System_Ext(gfonts, "Fonts: own files in public/fonts", "Geist, Geist Mono, Press Start 2P served by the site")
   System_Ext(siblings, "Sibling apps", "Other bookchaowalit apps on vercel.app")
   Rel(visitor, arcade, "Plays games", "HTTPS")
   Rel(agent, arcade, "JSON-RPC POST /api/mcp", "HTTPS")
@@ -25,7 +25,7 @@ C4Context
   Rel(github, arcade, "deploy-smoke GETs")
 ```
 
-Sources: `app/layout.tsx` (`next/font/google`), `app/api/mcp/route.ts`, `instrumentation.ts`, `instrumentation-client.ts`, `lib/sentry.ts`, `app/more-projects/page.tsx`, `.github/workflows/ci.yml`, `.github/workflows/deploy-smoke.yml`, `specs/001-shared-ci-sentry/spec.md` §4, `vercel inspect` (aliases, 2026-11-03)
+Sources: `app/layout.tsx`, `app/fonts.ts`, `app/api/mcp/route.ts`, `instrumentation.ts`, `instrumentation-client.ts`, `lib/sentry.ts`, `app/more-projects/page.tsx`, `.github/workflows/ci.yml`, `.github/workflows/deploy-smoke.yml`, `specs/001-shared-ci-sentry/spec.md` §4, `vercel inspect` (aliases, 2026-11-03)
 
 ## Open questions
 

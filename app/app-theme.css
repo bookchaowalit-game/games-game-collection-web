@@ -16,7 +16,7 @@
   --color-danger: var(--danger);
   --color-success: var(--good);
 
-  /* next/font sets these on <html> (see app/layout.tsx). Latin first, Thai second. */
+  /* The fonts set these on <html> (see app/layout.tsx). Latin first, Thai second. */
   --font-sans: var(--font-arcade), var(--font-noto-sans-thai), Arial, Helvetica, sans-serif;
 
   /* The floor's tokens.css sets these too; this app keeps its own Tailwind radii. */

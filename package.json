@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:server": "node tests/server/run.mjs"
   },
   "dependencies": {
     "@sentry/nextjs": "^11.8.0",
@@ -34,6 +35,9 @@
   },
   "overrides": {
     "glob": "^14.0.6",
-    "minimatch": "^11.0.8"
+    "minimatch": "^11.0.8",
+    "@sentry/bundler-plugins": {
+      "glob": "^15.0.5"
+    }
   }
 }
